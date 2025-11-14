@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills - Uzair Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#1a1a1a; color:#fff; font-family:'Poppins', sans-serif;}
+
+.section-heading{
+  text-align:center;
+  font-size:3rem;
+  font-weight:800;
+  margin-bottom:60px;
+  background:linear-gradient(90deg,#b26eff,#ff3df0);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.skills-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  padding:0 20px;
+}
+
+.skill-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:25px;
+  text-align:center;
+  width:250px;
+  box-shadow:0 0 20px rgba(178,110,255,0.2);
+  opacity:0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.skill-card.animate{
+  opacity:1;
+  transform: translateY(0);
+  box-shadow:0 15px 35px rgba(178,110,255,0.4);
+}
+
+.skill-icon{
+  font-size:3rem;
+  color:#ff67f7;
+  margin-bottom:15px;
+}
+
+.skill-bar{
+  width:100%;
+  height:10px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.skill-bar span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#b26eff,#ff3df0);
+  border-radius:10px;
+  transition: width 1.5s ease-in-out;
+}
+
+.skill-percent{
+  font-weight:600;
+  color:#d7caff;
+}
+
+.skill-card:hover{
+  transform: translateY(-5px);
+  box-shadow:0 20px 40px rgba(178,110,255,0.5);
+}
+
+.back-home{
+  display:inline-block;
+  margin:40px auto 0;
+  text-decoration:none;
+  color:#fff;
+  background:linear-gradient(90deg,#b26eff,#ff3df0);
+  padding:12px 30px;
+  border-radius:30px;
+  font-weight:600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-home:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(178,110,255,0.5);
+}
+</style>
+</head>
+<body>
+
+<section class="skills-section section-padding">
+  <h2 class="section-heading">My Skills</h2>
+
+  <div class="skills-grid">
+    <!-- Web Development -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-code"></i></div>
+      <h3>Web Development</h3>
+      <div class="skill-bar"><span data-progress="95"></span></div>
+      <p class="skill-percent">95%</p>
+    </div>
+
+    <!-- Frontend Development -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
+      <h3>Frontend Development</h3>
+      <div class="skill-bar"><span data-progress="93"></span></div>
+      <p class="skill-percent">93%</p>
+    </div>
+
+    <!-- Backend Development -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-database"></i></div>
+      <h3>Backend Development</h3>
+      <div class="skill-bar"><span data-progress="88"></span></div>
+      <p class="skill-percent">88%</p>
+    </div>
+
+    <!-- UI/UX Design -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-pencil-ruler"></i></div>
+      <h3>UI/UX Design</h3>
+      <div class="skill-bar"><span data-progress="90"></span></div>
+      <p class="skill-percent">90%</p>
+    </div>
+
+    <!-- PHP Development -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fab fa-php"></i></div>
+      <h3>PHP Development</h3>
+      <div class="skill-bar"><span data-progress="85"></span></div>
+      <p class="skill-percent">85%</p>
+    </div>
+
+    <!-- MySQL -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-database"></i></div>
+      <h3>MySQL</h3>
+      <div class="skill-bar"><span data-progress="83"></span></div>
+      <p class="skill-percent">83%</p>
+    </div>
+
+    <!-- Bootstrap -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+      <h3>Bootstrap</h3>
+      <div class="skill-bar"><span data-progress="92"></span></div>
+      <p class="skill-percent">92%</p>
+    </div>
+
+    <!-- Git & Version Control -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+      <h3>Git & Version Control</h3>
+      <div class="skill-bar"><span data-progress="87"></span></div>
+      <p class="skill-percent">87%</p>
+    </div>
+
+    <!-- Full Project Solutions -->
+    <div class="skill-card">
+      <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
+      <h3>Full Project Solutions</h3>
+      <div class="skill-bar"><span data-progress="80"></span></div>
+      <p class="skill-percent">80%</p>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top: 20px;">
+    <a href="index.html" class="back-home">Back to Home</a>
+  </div>
+</section>
+
+
+<script>
+const skillCards = document.querySelectorAll('.skill-card');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('animate');
+      const bar = entry.target.querySelector('span');
+      bar.style.width = bar.getAttribute('data-progress') + '%';
+    } else {
+      entry.target.classList.remove('animate');
+      const bar = entry.target.querySelector('span');
+      bar.style.width = '0%';
+    }
+  });
+}, { threshold: 0.2 });
+
+skillCards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

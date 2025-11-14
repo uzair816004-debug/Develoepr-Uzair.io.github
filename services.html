@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gradient-1: linear-gradient(90deg,#b26eff,#ff3df0);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#0a0a0a;color:#fff;}
+
+    /* Section */
+    .section-padding{padding:100px 20px;}
+    .section-heading{
+      text-align:center;
+      font-size:3rem;
+      font-weight:900;
+      margin-bottom:60px;
+      background:var(--gradient-1);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      position:relative;
+      animation: fadeInUp 1s ease forwards;
+    }
+    .section-heading::after{
+      content:'';
+      position:absolute;
+      bottom:-10px;
+      left:50%;
+      transform:translateX(-50%);
+      width:80px;
+      height:4px;
+      background:var(--gradient-1);
+      border-radius:2px;
+    }
+
+    /* Services Grid */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+      max-width:1200px;
+      margin:0 auto;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    /* Card */
+    .service-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.service-card.animate {
+    transform: translateY(0);
+    opacity: 1;
+    box-shadow: 0 10px 25px rgba(178,110,255,0.5);
+}
+
+/* Icon Styling */
+.service-card .service-icon-wrapper {
+    font-size: 3rem;
+    color: #ff67f7;
+    margin-bottom: 15px;
+}
+
+/* Hover effect for desktop */
+@media(min-width: 992px){
+    .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(178,110,255,0.7);
+    }
+}
+    .service-card:hover{
+      transform:translateY(-8px) scale(1.03);
+      box-shadow:0 0 45px rgba(255,50,200,0.5),0 0 80px rgba(150,50,255,0.3);
+    }
+    .service-icon-wrapper{
+      font-size:3rem;
+      color:#ff67f7;
+      margin-bottom:20px;
+      transition:0.35s;
+    }
+    .service-card:hover .service-icon-wrapper{
+      transform:rotate(15deg) scale(1.2);
+    }
+    .service-card h3{
+      font-size:1.5rem;
+      font-weight:800;
+      margin-bottom:15px;
+      background:var(--gradient-1);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .service-card p{
+      font-size:1rem;
+      color:#d7caff;
+    }
+
+    /* Back to Home Button */
+    .back-home{
+      display:block;
+      text-align:center;
+      margin:50px auto 0;
+      font-size:1rem;
+      font-weight:600;
+      color:#fff;
+      text-decoration:none;
+      padding:12px 25px;
+      border-radius:50px;
+      background:var(--gradient-1);
+      transition:0.3s;
+      width:max-content;
+    }
+    .back-home:hover{
+      background:linear-gradient(90deg,#ff3df0,#b26eff);
+      transform:translateY(-3px);
+    }
+
+    /* Footer */
+    footer.footer{
+      background:rgba(0,0,0,0.7);
+      padding:40px 20px;
+      text-align:center;
+      margin-top:60px;
+      border-top:1px solid rgba(255,255,255,0.15);
+    }
+    footer.footer h2{
+      font-size:2rem;
+      font-weight:800;
+      background:var(--gradient-1);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:15px;
+    }
+    footer.footer p{color:#d7caff; margin-bottom:20px;}
+    .social-icons a{
+      color:#fff;
+      margin:0 10px;
+      font-size:1.2rem;
+      transition:0.3s;
+    }
+    .social-icons a:hover{
+      color:#ff3df0;
+    }
+
+    /* Fade In Animation */
+    @keyframes fadeInUp{
+      0%{opacity:0;transform:translateY(20px);}
+      100%{opacity:1;transform:translateY(0);}
+    }
+
+    /* Responsive */
+    @media(max-width:992px){
+      .services-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:768px){
+      .services-grid{grid-template-columns:1fr;}
+    }
+
+
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.service-card {
+  opacity: 0; /* initially hidden */
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.service-card.animate {
+  animation: fadeInUp 0.6s forwards;
+}
+
+  </style>
+</head>
+<body>
+
+ <!-- Services Section -->
+<section id="services" class="section-padding">
+  <h2 class="section-heading">My Services</h2>
+
+  <div class="services-grid">
+
+    <!-- 1. Web Development -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-laptop-code"></i></div>
+      <h3>Web Development</h3>
+      <p>Creating modern, responsive, and high-performance websites using HTML, CSS, JavaScript & Bootstrap.</p>
+    </div>
+
+    <!-- 2. Frontend Development -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-code"></i></div>
+      <h3>Frontend Development</h3>
+      <p>Implementing interactive and visually appealing user interfaces that enhance user experience.</p>
+    </div>
+
+    <!-- 3. Backend Development -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-database"></i></div>
+      <h3>Backend Development</h3>
+      <p>Building secure, efficient, and scalable server-side applications and database management systems.</p>
+    </div>
+
+    <!-- 4. UI/UX Design -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-pencil-ruler"></i></div>
+      <h3>UI/UX Design</h3>
+      <p>Designing user-friendly interfaces with clean layouts and smooth interaction flows.</p>
+    </div>
+
+    <!-- 5. PHP Development -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fab fa-php"></i></div>
+      <h3>PHP Development</h3>
+      <p>Developing dynamic web applications using PHP for seamless server-side functionality.</p>
+    </div>
+
+    <!-- 6. MySQL Database Management -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-server"></i></div>
+      <h3>MySQL Database</h3>
+      <p>Efficiently managing and structuring databases for secure and scalable web applications.</p>
+    </div>
+
+    <!-- 7. Bootstrap Development -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fab fa-bootstrap"></i></div>
+      <h3>Bootstrap Development</h3>
+      <p>Rapidly building responsive layouts and modern designs using Bootstrap framework.</p>
+    </div>
+
+    <!-- 8. Git & Version Control -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fab fa-git-alt"></i></div>
+      <h3>Git & Version Control</h3>
+      <p>Managing code with Git for collaboration, version tracking, and stable project development.</p>
+    </div>
+
+    <!-- 9. Full Project Solutions -->
+    <div class="service-card">
+      <div class="service-icon-wrapper"><i class="fas fa-project-diagram"></i></div>
+      <h3>Full Project Solutions</h3>
+      <p>Providing end-to-end solutions from planning, design, development, testing to deployment.</p>
+    </div>
+
+  </div>
+
+  <a href="index.html" class="back-home">← Back to Home</a>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <h2>Uzair</h2>
+    <p>Creating futuristic web experiences with passion, precision, and performance.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/yourusername" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/@yourchannel" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://facebook.com/yourusername" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://wa.me/923001234567" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </footer>
+
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.service-card');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('animate');
+      } else {
+        // viewport se bahar jaye to animation remove
+        entry.target.classList.remove('animate');
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  cards.forEach(card => observer.observe(card));
+});
+  </script>
+</body>
+</html>
